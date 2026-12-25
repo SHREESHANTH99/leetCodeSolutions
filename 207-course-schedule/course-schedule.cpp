@@ -2,11 +2,10 @@ class Solution {
 public:
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
         vector<vector<int>> adj(numCourses);
-        vector<int> indegree(numCourses, 0);
-        
-        for (const auto& edge : prerequisites) {
-            int course = edge[0];
-            int pre = edge[1];
+        vector<int> indegree(numCourses,0);
+        for(auto it:prerequisites){
+            int course=it[0];
+            int pre=it[1];
             adj[pre].push_back(course);
             indegree[course]++;
         }
@@ -16,18 +15,17 @@ public:
                 q.push(i);
             }
         }
-        int cnt=0;
+        vector<int> topo;
         while(!q.empty()){
-            int node=q.front();q.pop();
-            cnt++;
+            int node=q.front();
+            q.pop();
+            topo.push_back(node);
             for(auto it:adj[node]){
                 indegree[it]--;
                 if(indegree[it]==0) q.push(it);
             }
         }
-        if(cnt==numCourses){
-            return true;
-        }
+        if(topo.size()==numCourses) return true;
         return false;
     }
 };
